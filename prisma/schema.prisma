@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Barang {
+  id         Int      @id @default(autoincrement())
+  nama       String
+  kode       String   @unique
+  stok       Int      @default(0)
+  kategoriId Int
+  supplierId Int?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  kategori   Kategori     @relation(fields: [kategoriId], references: [id])
+  supplier   Supplier?    @relation(fields: [supplierId], references: [id])
+  stokMasuk  StokMasuk[]
+  stokKeluar StokKeluar[]
+
+  @@index([kategoriId])
+  @@index([supplierId])
+}
+
+model Kategori {
+  id     Int      @id @default(autoincrement())
+  nama   String
+  barang Barang[]
+}
+
+model StokMasuk {
+  id       Int      @id @default(autoincrement())
+  barangId Int
+  jumlah   Int
+  tanggal  DateTime @default(now())
+
+  barang Barang @relation(fields: [barangId], references: [id])
+
+  @@index([barangId])
+}
+
+model StokKeluar {
+  id       Int      @id @default(autoincrement())
+  barangId Int
+  jumlah   Int
+  tanggal  DateTime @default(now())
+
+  barang Barang @relation(fields: [barangId], references: [id])
+
+  @@index([barangId])
+}
+
+model Supplier {
+  id     Int      @id @default(autoincrement())
+  nama   String
+  alamat String?
+  telp   String?
+  barang Barang[]
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  role      Role
+  createdAt DateTime @default(now())
+}
+
+enum Role {
+  ADMIN
+  STAFF
+}
