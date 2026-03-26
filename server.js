@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import morgan from "morgan";
 import { routerUser } from "./routes/userRoute.js";
+import { routerSupplier } from "./routes/supplierRoute.js";
 
 const app = express();
 
@@ -13,6 +14,7 @@ dotenv.config();
 
 // rute
 app.use("/api/v1", routerUser);
+app.use("/api/v1", routerSupplier);
 
 app.listen(process.env.PORT, () => {
   console.log(`server running port ${process.env.PORT}`);
