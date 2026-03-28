@@ -1,6 +1,6 @@
 # 📦 API ROUTES INVENTARIS
 
-Dokumentasi sederhana untuk endpoint API.
+Dokumentasi sederhana untuk endpoint API RS.
 
 ---
 
