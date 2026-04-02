@@ -1,4 +1,4 @@
-import prisma from "../lib/config.js";
+import prisma from '../lib/config.js';
 
 //get barang
 export const Getbarang = async (req, res) => {
@@ -7,12 +7,12 @@ export const Getbarang = async (req, res) => {
       include: { kategori: true, supplier: true },
     });
     return res.status(200).json({
-      message: "data barang berhasil di dapatkan",
+      message: 'data barang berhasil di dapatkan',
       data: data,
     });
   } catch (error) {
     return res.status(500).json({
-      message: "internal server error",
+      message: 'internal server error',
       error: error.message,
     });
   }
@@ -40,7 +40,7 @@ export const postBarang = async (req, res) => {
     });
     if (data) {
       return res.status(400).json({
-        message: "kode tersebut sudah di gunakan",
+        message: 'kode tersebut sudah di gunakan',
       });
     }
     // cek nama
@@ -51,7 +51,7 @@ export const postBarang = async (req, res) => {
     });
     if (obat) {
       return res.status(400).json({
-        message: "Obat tersebut sudah ada",
+        message: 'Obat tersebut sudah ada',
       });
     }
     // upload data
@@ -70,12 +70,12 @@ export const postBarang = async (req, res) => {
       },
     });
     return res.status(201).json({
-      message: "Data berhasil di kirim",
+      message: 'Data berhasil di kirim',
       data: posting,
     });
   } catch (error) {
     return res.status(500).json({
-      message: "internal server error",
+      message: 'internal server error',
       error: error.message,
     });
   }
@@ -105,7 +105,7 @@ export const updateBarang = async (req, res) => {
     });
     if (!iddata) {
       return res.status(400).json({
-        message: "Update gagal silahkan coba ulang",
+        message: 'Update gagal silahkan coba ulang',
       });
     }
     const dataUpdate = await prisma.barang.update({
@@ -126,12 +126,12 @@ export const updateBarang = async (req, res) => {
       },
     });
     return res.status(200).json({
-      message: "Data berhasil di update",
+      message: 'Data berhasil di update',
       data: dataUpdate,
     });
   } catch (error) {
     return res.status(500).json({
-      message: "internal server error",
+      message: 'internal server error',
       error: error.message,
     });
   }
@@ -148,7 +148,7 @@ export const deleteBarang = async (req, res) => {
     });
     if (!finid) {
       return res.status(400).json({
-        message: "hapus data gagal silakan coba lagi",
+        message: 'hapus data gagal silakan coba lagi',
       });
     }
     const data = await prisma.barang.delete({
@@ -157,12 +157,12 @@ export const deleteBarang = async (req, res) => {
       },
     });
     return res.status(200).json({
-      message: "Data berhasil di hapus",
+      message: 'Data berhasil di hapus',
       data,
     });
   } catch (error) {
     return res.status(500).json({
-      message: "internal server error",
+      message: 'internal server error',
       error: error.message,
     });
   }
