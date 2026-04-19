@@ -49,7 +49,7 @@ export const deleteUser = async (req, res) => {
 // register
 export const Registeruser = async (req, res) => {
   try {
-    const { username, password, role } = req.body;
+    const { username, password, role, nama } = req.body;
     // cek user
     const existingUser = await prisma.user.findUnique({
       where: {
@@ -69,6 +69,7 @@ export const Registeruser = async (req, res) => {
         username: username,
         password: Hashing,
         role: role,
+        nama: nama,
       },
     });
     return res.status(201).json({
