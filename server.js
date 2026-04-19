@@ -6,9 +6,12 @@ import { routerUser } from "./routes/userRoute.js";
 import { routerSupplier } from "./routes/supplierRoute.js";
 import { routerKategori } from "./routes/kategoriRoutes.js";
 import { routerBarang } from "./routes/barangRoutes.js";
+<<<<<<< HEAD
 import { routerStokmasuk } from "./routes/stokmasukRoutes.js";
 import { StokKeluarRouter } from "./routes/sokkeluarRoutes.js";
 import { RuanganRouter } from "./routes/ruanganRoutes.js";
+=======
+>>>>>>> 3ad2362340268a5d637d4e9753be6f3810b485d8
 
 const app = express();
 
@@ -19,6 +22,7 @@ dotenv.config();
 
 // rute
 app.use("/api/v1", routerUser);
+app.use("/api/v1", routerBarang);
 app.use("/api/v1", routerSupplier);
 app.use("/api/v1", routerKategori);
 app.use("/api/v1", routerBarang);
